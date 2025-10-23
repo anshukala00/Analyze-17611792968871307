@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analyze-17611792968871307 Results</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+      Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    color: #222;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-weight: 600;
+    font-size: 1.8rem;
+    margin: 0;
+  }
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 0.5rem;
+    text-align: left;
+  }
+  th {
+    background-color: #007acc;
+    color: white;
+  }
+  @media (max-width: 600px) {
+    body {
+      padding: 0.5rem;
+    }
+    main {
+      padding: 0.5rem;
+    }
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+      display: block;
+    }
+    thead tr {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+    tr {
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 0.5rem;
+    }
+    td {
+      border: none;
+      position: relative;
+      padding-left: 50%;
+      text-align: right;
+    }
+    td::before {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      width: 45%;
+      padding-right: 0.5rem;
+      white-space: nowrap;
+      font-weight: 600;
+      text-align: left;
+      content: attr(data-label);
+    }
+  }
+  footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Analyze-17611792968871307 Results</h1>
+  <p>Data summarized from <code>result.json</code> published on GitHub Pages</p>
+</header>
+<main>
+  <div id="loading">Loading results...</div>
+  <table id="results-table" hidden>
+    <thead><tr></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<footer>
+  <p>© 2024 Analyze-17611792968871307 • MIT License</p>
+</footer>
+<script>
+async function loadResults() {
+  try {
+    const response = await fetch('result.json');
+    if (!response.ok) {
+      throw new Error('Could not fetch result.json');
+    }
+    const data = await response.json();
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error('No data found in result.json');
+    }
+
+    const table = document.getElementById('results-table');
+    const theadRow = table.querySelector('thead tr');
+    const tbody = table.querySelector('tbody');
+
+    // Clear any existing content
+    theadRow.innerHTML = '';
+    tbody.innerHTML = '';
+
+    // Extract columns from first object keys
+    const columns = Object.keys(data[0]);
+
+    // Create header cells
+    columns.forEach(col => {
+      const th = document.createElement('th');
+      th.textContent = col;
+      theadRow.appendChild(th);
+    });
+
+    // Create rows
+    data.forEach(row => {
+      const tr = document.createElement('tr');
+      columns.forEach(col => {
+        const td = document.createElement('td');
+        td.textContent = row[col];
+        td.setAttribute('data-label', col);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('loading').hidden = true;
+    table.hidden = false;
+  } catch (error) {
+    document.getElementById('loading').textContent = 'Error loading results: ' + error.message;
+  }
+}
+
+window.addEventListener('load', loadResults);
+</script>
+</body>
+</html>
